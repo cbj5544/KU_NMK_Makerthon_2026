@@ -20,7 +20,7 @@ function clear(){l.innerHTML='';window.scrollTo(0,0)}
 function home(){clear();if(location.hash)try{history.replaceState(null,'',location.pathname+location.search)}catch{}read();let done=seen.size===4;v.innerHTML='<section><small>어린이 도자기 탐험</small><h1>'+(done?'네 시대를 모두 찾았어!':'도자기 속으로 시간 여행')+'</h1>'+row()+'<p>'+(done?'나만의 탐험가 인증서를 만들어 봐.':'교구에 있는 네 개의 QR을 하나씩 찾아봐.')+'</p><button class=gold onclick="'+(done?'award()':'pick()')+'">'+(done?'인증서 받기':'도감 채우는 방법')+'　→</button></section><main>'+book()+foot()+'</main>'}
 function pick(){l.innerHTML='<div class=overlay><div class=panel role=dialog><h2>교구에서 QR을 찾아봐!</h2><p>휴대폰 카메라로 다른 도자기의 QR을 찍어 봐. 같은 브라우저에서 열면 발견한 도자기가 모여.</p><button class=line onclick="l.innerHTML=String()">닫기</button></div></div>'}
 function go(i){if(location.hash==='#'+ids[i])detail(i);else location.hash=ids[i]}
-const models=[['neolithic.glb.0.txt','neolithic.glb.1.txt'],['celadon.glb.txt']],modelCache=[];
+const models=[['neolithic.glb.0.txt','neolithic.glb.1.txt'],['celadon.glb.txt'],['buncheong.glb.0.txt','buncheong.glb.1.txt','buncheong.glb.2.txt','buncheong.glb.3.txt'],['moonjar.glb.0.txt']],modelCache=[];
 async function displayPottery(i){
  const box=v.querySelector('.big');if(!box)return;
  const hint=document.createElement('p');hint.setAttribute('role','status');hint.textContent=D[i][1]+' 3D 불러오는 중…';box.after(hint);
@@ -32,7 +32,7 @@ async function displayPottery(i){
  const [,url]=await modelCache[i];if(!box.isConnected)return;
  box.style.height='clamp(260px,40svh,420px)';box.style.margin='6px auto';
  const model=document.createElement('model-viewer');const start='0deg 80deg 105%';
- for(const [key,value] of Object.entries({alt:i===0?'빗살무늬가 새겨진 신석기 토기':'구름과 학이 새겨진 고려청자 매병', 'camera-controls':'','touch-action':'pan-y','camera-orbit':start,'min-camera-orbit':'auto 5deg 48%','max-camera-orbit':'auto 155deg 130%','disable-pan':'','interaction-prompt':'none','shadow-intensity':'0.65',exposure:'1.1',loading:'eager'}))model.setAttribute(key,value);
+ for(const [key,value] of Object.entries({alt:i===0?'빗살무늬가 새겨진 신석기 토기':i===1?'구름과 학이 새겨진 고려청자 매병':D[i][1]+' 3D 모델', 'camera-controls':'','touch-action':'pan-y','camera-orbit':start,'min-camera-orbit':'auto 5deg 48%','max-camera-orbit':'auto 155deg 130%','disable-pan':'','interaction-prompt':'none','shadow-intensity':'0.65',exposure:'1.1',loading:'eager'}))model.setAttribute(key,value);
  model.style.cssText='display:block;width:100%;height:100%;touch-action:pan-y;--progress-bar-color:#edd09b';
  model.addEventListener('error',fail,{once:true});model.addEventListener('load',()=>{hint.textContent='옆으로 돌리고 두 손가락으로 확대해 봐!';for(const [label,step] of [['↶ 왼쪽',-45],['처음 위치',0],['오른쪽 ↷',45]]){const b=document.createElement('button');b.textContent=label;b.onclick=()=>{const o=model.getCameraOrbit();model.cameraOrbit=step? (o.theta+step*Math.PI/180)+'rad '+o.phi+'rad '+o.radius+'m':start;if(!step)model.fieldOfView='auto'};controls.append(b)}},{once:true});box.replaceChildren(model);model.src=url;
  }catch{fail()}
@@ -62,3 +62,4 @@ save.onclick=async()=>{if(share){try{await navigator.share({files:[file]});retur
 function resetAll(){if(confirm('도감의 발견 기록을 모두 지울까?')){seen.clear();save();home()}}
 function route(){let i=ids.indexOf(location.hash.slice(1));i<0?home():detail(i)}window.addEventListener('pageshow',e=>{if(e.persisted)route()});window.onhashchange=route;route()
 </script></html>
+
