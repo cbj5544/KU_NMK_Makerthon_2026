@@ -31,7 +31,15 @@ async function render(){const id=++version;save.disabled=true;download.hidden=tr
 g.fillStyle='#a4432c';g.strokeStyle=g.fillStyle;g.lineWidth=4;g.strokeRect(466,119,268,82);textAt('탐험 완료',175,43,700);g.fillStyle='#17483e';textAt('도자기 탐험가 인증서',352,94,800);
 try{let imgs=await pictures;imgs.forEach((pic,i)=>{let size=[203,247,255,312][i];g.drawImage(pic,[88,301,554,809][i],735-size,size,size)})}catch{ textAt('빗살무늬토기 · 고려청자 · 분청사기 · 백자',605,44) }
 if(id!==version||!preview.isConnected)return;textAt(name,880,84,700);textAt('신석기부터 조선 후기까지',1000,49);textAt('네 시대의 도자기를 모두 발견했어요.',1076,49);textAt(date,1230,40);textAt('시간을 품은 도자기',1310,43,700);
-preview.src=c.toDataURL('image/png');preview.alt=name+' · 도자기 탐험가 인증서 · '+date;download.href=preview.src;save.textContent='갤러리에 이미지 저장';hint.textContent='이미지를 길게 눌러 저장할 수도 있어요.';
+g.save();
+g.translate(996,1236);g.rotate(-0.075);
+g.strokeStyle=g.fillStyle='#b43926';g.lineJoin='round';g.lineWidth=9;g.strokeRect(-103,-103,206,206);
+g.lineWidth=2;g.strokeRect(-93,-93,186,186);
+g.font='900 44px Batang, serif';g.fillText('국립중앙',0,-43,170);
+g.font='900 54px Batang, serif';g.fillText('박물관',0,15,164);
+g.fillRect(-84,30,168,54);g.fillStyle='#fffbef';g.font='bold 38px sans-serif';g.fillText('체 험 용',0,71,148);
+g.restore();
+preview.src=c.toDataURL('image/png');preview.alt=name+' · 도자기 탐험가 인증서 · 국립중앙박물관 체험용 · '+date;download.href=preview.src;save.textContent='갤러리에 이미지 저장';hint.textContent='이미지를 길게 눌러 저장할 수도 있어요.';
 c.toBlob(blob=>{if(id!==version)return;file=null;share=false;try{if(blob){file=new File([blob],download.download,{type:'image/png'});share=!!(ios&&navigator.share&&navigator.canShare?.({files:[file]}))}}catch{}save.disabled=false;if(share)hint.textContent='공유 메뉴에서 ‘이미지 저장’을 선택해 주세요.'},'image/png')}
 save.onclick=async()=>{if(share){try{await navigator.share({files:[file]});return}catch(e){if(e.name==='AbortError')return}}download.click();download.hidden=false;hint.textContent='다운로드 폴더를 확인해 주세요. 갤러리에 보이지 않으면 위 이미지를 길게 눌러 저장해 주세요.'};input.oninput=render;render()}
 function resetAll(){if(confirm('도감의 발견 기록을 모두 지울까?')){seen.clear();save();home()}}
